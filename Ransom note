@@ -1,0 +1,25 @@
+lass Solution {
+    public boolean canConstruct(String ransomNote, String magazine) {
+
+        int[] count = new int[26];
+
+        // Step 1: Count magazine characters
+        for(int i = 0; i < magazine.length(); i++){
+            count[magazine.charAt(i) - 'a']++;
+        }
+
+        // Step 2: Use characters for ransomNote
+        for(int i = 0; i < ransomNote.length(); i++){
+
+            count[ransomNote.charAt(i) - 'a']--;
+
+            // Step 3: Check availability
+            if(count[ransomNote.charAt(i) - 'a'] < 0){
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
+
