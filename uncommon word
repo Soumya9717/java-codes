@@ -1,0 +1,40 @@
+import java.util.*;
+
+class Solution {
+    public String[] uncommonFromSentences(String s1, String s2) {
+
+        // Step 1: Split both sentences
+        String[] words1 = s1.split(" ");
+        String[] words2 = s2.split(" ");
+
+        // Step 2: Combine both arrays
+        String[] words = new String[words1.length + words2.length];
+
+        int k = 0;
+
+        for (int i = 0; i < words1.length; i++) {
+            words[k++] = words1[i];
+        }
+
+        for (int i = 0; i < words2.length; i++)…d
+        for (int i = 0; i < words.length; i++) {
+
+            int count = 0;
+
+            for (int j = 0; j < words.length; j++) {
+
+                if (words[i].equals(words[j])) {
+                    count++;
+                }
+            }
+
+            // Step 5: Add words appearing exactly once
+            if (count == 1) {
+                result.add(words[i]);
+            }
+        }
+
+        // Step 6: Convert ArrayList to String array
+        return result.toArray(new String[0]);
+    }
+}
